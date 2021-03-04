@@ -1,0 +1,30 @@
+Note using the freelist with 2 unsigned chars for a block can break up block use into byte control of what is in the block, would this lead to fragmentation later on though as different sized data blocks get written and deleted, this would require additional overhead to defragment the data section with reads and writes.
+
+block.data as the buffer in read calls
+
+DATASIZE determined by FSSIZE - (sizeof(struct superblock) + sizeof(struct freelist) + sizeof(struct inode) * NUMINODES);
+
+
+
+
+How it works:
+The bitmap is a unsigned char array that hold either 0 or 1 detailing if a data 
+block has been witten to. While using the same bitmap to detail the contents of 
+each byte in the filesystem would be more efficient space wise it would add 
+additional overhead and fragmentation to the file system therfore the data 
+section has been borken into blocks to ease adding removing and finding in the 
+system.
+
+adding entries in to the file system:
+    a free data block is found in the file system
+    the current inode is updated to have a block pointer to the new data block
+    the data block is written
+        it is assumed that block pointers for directories point to direntry's while block pointers for files point to file contents. 
+
+
+addfilefs(): 
+    accepts a fileame to add to the filesystem 
+    parses the file name for directories checks if the directories are in the 
+    current file system if not they are added
+    writes file to filesystem.
+    return void;
