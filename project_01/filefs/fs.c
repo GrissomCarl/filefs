@@ -77,30 +77,30 @@ void addfilefs(char* fname){
   while(token) {
 
     // see if direntry exists for token'
-    printf("fname: %s\n", fname);
-    printf("parsing path: %s\n", token);
+    //printf("fname: %s\n", fname);
+    //printf("parsing path: %s\n", token);
     
     data_block = direntry_exists(token, &inodes[current_inode]);
-    printf("data_block: %d\n", data_block); 
+    //printf("data_block: %d\n", data_block); 
     if (0 <= data_block) {
       direntry* temp = &data[data_block];
       current_inode = ((direntry *)&data[data_block])->inodenum;
       //printf("data_block: %d\n", data_block);
     } 
     else {
-      printf("did not find direentry\n");
+      //printf("did not find direentry\n");
       data_block = find_freeblock();
       
-      printf("data_block: %d\n", data_block);
+      //printf("data_block: %d\n", data_block);
       
       set_block_pointer(&inodes[current_inode], data_block);
 
-      printf("block pointer set\n");
+      //printf("block pointer set\n");
       
       current_inode = create_new_direntry(token, data_block);
-      printf("direntry created\n");
+      //printf("direntry created\n");
       inodes[current_inode].inuse = 1;
-      printf("inode %d inuse\n", current_inode);
+      //printf("inode %d inuse\n", current_inode);
     }
     token = strtok(NULL, "/");
   }
@@ -140,7 +140,6 @@ int create_new_direntry(char* fname, int data_block) {
   strcpy(temp->name, fname);
   return inode;
 }
-
 
 
 void removefilefs(char* fname){

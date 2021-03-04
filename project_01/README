@@ -1,25 +1,37 @@
-Note using the freelist with 2 unsigned chars for a block can break up block use into byte control of what is in the block, would this lead to fragmentation later on though as different sized data blocks get written and deleted, this would require additional overhead to defragment the data section with reads and writes.
+filefs
 
-block.data as the buffer in read calls
+compile using the makefile provided
+Usage: "./filefs [-l] [-a path] [-e path] [-r path] -f name"
 
-DATASIZE determined by FSSIZE - (sizeof(struct superblock) + sizeof(struct freelist) + sizeof(struct inode) * NUMINODES);
+Functionality:
+Currently formatfs, loadfs and addfilefs have been implemented. 
 
-
-
+Functions lsfs, removefilefs, extractfilefs have not been implemented. 
 
 How it works:
 The bitmap is a unsigned char array that hold either 0 or 1 detailing if a data 
 block has been witten to. While using the same bitmap to detail the contents of 
 each byte in the filesystem would be more efficient space wise it would add 
 additional overhead and fragmentation to the file system therfore the data 
-section has been borken into blocks to ease adding removing and finding in the 
-system.
+section has been broken into blocks to ease adding, removing, and finding in 
+the system.
+
+
+formatfs(): assigns pointers to the sections of the partions based on the size 
+    and number of the structs that occupie the region. The first block in the 
+    free list is then marke as used, and the root direntry is written to that 
+    block. inode 0 is set as root and marked as inuse.
+
+
+loadfs(): assigns pointers to the sections of the partition.
+
 
 adding entries in to the file system:
     a free data block is found in the file system
     the current inode is updated to have a block pointer to the new data block
     the data block is written
-        it is assumed that block pointers for directories point to direntry's while block pointers for files point to file contents. 
+        it is assumed that block pointers for directories point to direntry's 
+        while block pointers for files point to file contents. 
 
 
 addfilefs(): 
@@ -28,3 +40,4 @@ addfilefs():
     current file system if not they are added
     writes file to filesystem.
     return void;
+

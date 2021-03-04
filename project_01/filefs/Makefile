@@ -3,4 +3,3 @@ all: fs.c filefs.c
 
 clean:
 	rm filefs
-	rm test
