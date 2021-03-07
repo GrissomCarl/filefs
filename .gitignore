@@ -1,1 +1,6 @@
 /test
+project_01/filefs/temp/**
+project_01/Grissom
+Grissom.*
+**/test*.*
+**/a.out
