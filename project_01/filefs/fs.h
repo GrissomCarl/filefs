@@ -58,6 +58,8 @@ struct freelist* fbl;
 struct inode* inodes;
 struct block* data;
 
+
+// main() functions
 void mapfs(int fd);
 void unmapfs();
 void formatfs();
@@ -69,21 +71,27 @@ void extractfilefs(char* fname);
 
 
 void display_sb_info();
-void display_fbl_info();
-void display_inodes_info(struct inode* inode);
-void display_direntry_info(int i);
-void display_block_info(struct block* data);
 
+// free block functions
 int find_freeblock();
+void display_fbl_info();
+
+// inode functions
 int set_inode();
-int set_direct_block_pointer(struct inode* inode, int block_pt);
-int set_indirect_block_pointer(int freeblock);
-void remove_direct_block_pointer(struct inode* inode);
-void remove_indirect_block_pointer(struct indirect_block * block);
+int set_block_pointer(struct inode* inode, int block_pt);
+void remove_block_pointers(struct inode *inode);
+void display_inodes_info(struct inode* inode);
+void print_direntries_in_inode(int nodenum, int depth);
+void list_inodes(int inuse);
 
-
+// direntry functions
 int direntry_exists(char* fname, struct inode* inode);
 int create_new_direntry(char* fname, int data_block);
+void display_direntry_name(int i);
+void display_direntry_info(int i);
 
+
+// data functions
+void display_block_info(struct block* data);
 
 #endif

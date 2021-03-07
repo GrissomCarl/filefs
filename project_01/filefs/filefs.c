@@ -115,12 +115,20 @@ int main(int argc, char** argv){
 
 //  display_sb_info();
 
-  display_fbl_info();
+//  display_fbl_info();
 
 //  display_inodes_info(&inodes[0]);
 
-  display_inodes_info(&inodes[1]);
+//  display_inodes_info(&inodes[1]);
   
+  list_inodes(1);
+
+  //printf("sb: %p\tfbl: %p\tinodes: %p\tdata: %p\n", sb, fbl, inodes, data);
+  //for (int i = 0; i < 43; i++) {
+  //  printf("Data block: %d\n%s\n\n", i, data[i]);
+  //}
+    
+
 // end of print format load infor 
 //display_block_info(&data[12]);
 
