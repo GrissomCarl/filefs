@@ -38,7 +38,6 @@ void formatfs()
   // write the root inode
   inodes[0].inuse = 1;
   inodes[0].fsize = sizeof(direntry);
-  inodes[0].type = DIR;
 }
 
 void loadfs()
@@ -58,130 +57,38 @@ void lsfs()
 
 void addfilefs(char *fname)
 {
-  //printf("fname: %s\n", fname);
-  //printf("%p\n", &fname);
-  int fd;
-  char *path = malloc(sizeof(char) * (strlen(fname) + 1));
-  strcpy(path, fname);
-  //printf("path: %s\n", path);
-  //printf("%p\n", &path);
-  char *token = strtok(path, "/"); // parsed file path
-  //printf("token: %s\n", token);
-  //printf("%p\n", &token);
-  int current_inode = 0;
-  int data_block = 0;
+  //create direntry for for fname 
+    // find free block for direntry
+    //parse fname as path
+      //if direntry exists for path token
+        //inode pointer = path token direntry
+        //
+      //else
+        //create a direntry
+          // find free block for direntry
+          // finde free inode to point direntry to
+          // write direntry (name, inode)
+          // inode inuse
+        //next inode = path token direntry.inodenum
 
-  //printf("fname: %s\n", fname);
-  // parse path name
-  while (token)
-  {
+  //write file to file system
+    // mark inode type as file
+    // open file 
 
-    // see if direntry exists for token'
-    //printf("fname: %s\n", fname);
-    //printf("parsing path: %s\n", token);
+    // while file has data
+      // find free block for data block
+      // read file into data block  
+      // set inode block pointer to data block 
 
-    data_block = direntry_exists(token, &inodes[current_inode]);
-    //printf("data_block: %d\n", data_block);
-    if (0 <= data_block)
-    {
-      //printf("direntry %s exists\n", token);
-      direntry *temp = &data[data_block];
-      current_inode = ((direntry *)&data[data_block])->inodenum;
-      //printf("data_block: %d\n", data_block);
-    }
-    else
-    {
-      //printf("did not find direentry\n");
-      data_block = find_freeblock();
-
-      //printf("data_block: %d\n", data_block);
-
-      set_block_pointer(&inodes[current_inode], data_block);
-
-      //printf("block pointer set\n");
-
-      current_inode = create_new_direntry(token, data_block);
-      //printf("direntry created: %s\n", token);
-      inodes[current_inode].inuse = 1;
-      //printf("inode %d inuse\n", current_inode);
-    }
-    token = strtok(NULL, "/");
-  }
-
-  //printf("path: %s\n", path);
-
-  //printf("fname: %s\n", fname);
-  //printf("token : %s\n", token);
-
-  fd = open(fname, O_RDONLY);
-  //printf("file open fd: %d\n", fd);
-
-  if (0 > fd)
-  {
-    perror("file open fail");
-    exit(EXIT_FAILURE);
-  }
-  //printf("file open fd: %d\n", fd);
-
-  data_block = find_freeblock();
-  inodes[current_inode].type = FILE;
-
-  while (0 < read(fd, data[data_block].data, BLOCKSIZE))
-  {
-    //printf("setting block pointer...");
-    set_block_pointer(&inodes[current_inode], data_block);
-    //printf("finding new free block \n");
-    data_block = find_freeblock();
-  }
-  close(fd);
-  free(path);
 }
 
 void removefilefs(char *fname)
 {
-  char *path = malloc(sizeof(char) * (strlen(fname) + 1));
-  strcpy(path, fname);
-  char *token = strtok(path, "/");
-  int current_inode = 0;
-  int data_block = 0;
-
-  while (token)
-  {
-    data_block = direntry_exists(token, &inodes[current_inode]);
-    if (0 <= data_block)
-    {
-      current_inode = ((direntry *)&data[data_block])->inodenum;
-    }
-  }
-
-  remove_block_pointers(&inodes[current_inode]);
-
 
 }
 
 void extractfilefs(char *fname)
 {
-  char *path = malloc(sizeof(char) * (strlen(fname) + 1));
-  strcpy(path, fname);
-  char *token = strtok(path, "/");
-  int current_inode = 0;
-  int data_block = 0;
-
-  while (token)
-  {
-    data_block = direntry_exists(token, &inodes[current_inode]);
-    if (0 <= data_block)
-    {
-      current_inode = ((direntry *)&data[data_block])->inodenum;
-    }
-  }
-  for (int i = 0; i < NUMBLOCKS; i++) {
-    if (0 < inodes[current_inode].block[i]){
-      write(0, &data[inodes[current_inode].block[i]], BLOCKSIZE);
-    }  
-  }
-  
-  
 
 }
 

@@ -42,21 +42,25 @@ typedef struct indirect_block {
   int blocks[128];
 }indirect_block;
 
+
+
 typedef struct block{
-  unsigned char data[BLOCKSIZE];
+  // is this needed
+  char data[BLOCKSIZE];
 }block;
 
 typedef struct direntry{
   char name[256];
   int inodenum;
+  int parent_direntry;
 }direntry;
 
 unsigned char *fs;
 
-struct superblock* sb;
-struct freelist* fbl;
-struct inode* inodes;
-struct block* data;
+superblock* sb;
+freelist* fbl;
+inode* inodes;
+block* data;
 
 
 // main() functions
